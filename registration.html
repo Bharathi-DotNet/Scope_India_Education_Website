@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCOPE India — Registration</title>
+    <link rel="icon" href="./wwwroot/favicon.ico" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./wwwroot/css/site.css" />
+    <link rel="stylesheet" href="./wwwroot/css/ProCss.css" />
+    <style>
+        .nav-bar-scope { background: rgba(0, 0, 0, 0.25); border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .nav-bar-scope a { color: #fff !important; font-weight: 600; }
+        .nav-bar-scope a:hover, .nav-bar-scope a.active-link { color: #a7f3d0 !important; }
+    </style>
+</head>
+<body>
+    <nav class="container-fluid nav-bar-scope">
+        <div class="row p-3 align-items-center text-center">
+            <div class="col"><a href="./index.html">Home</a></div>
+            <div class="col"><a href="./about.html">About Us</a></div>
+            <div class="col"><a href="./contact.html">Contact</a></div>
+            <div class="col fw-bold fs-5 text-warning">SCOPE</div>
+            <div class="col"><a href="./registration.html" class="active-link">Registration</a></div>
+            <div class="col"><a href="./login.html">Login</a></div>
+            <div class="col"><a href="./courses.html">Courses</a></div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="text-center mb-4">Sign Up</h2>
+                <div id="regAlert" class="alert alert-success d-none" role="alert"></div>
+                <form id="regForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="F_N" class="form-label">First Name:</label>
+                                <input id="F_N" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="L_N" class="form-label">Last Name:</label>
+                                <input id="L_N" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Gender:</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" name="gender" id="gMale" type="radio" value="Male" required />
+                                    <label class="form-check-label" for="gMale">Male</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" name="gender" id="gFemale" type="radio" value="Female" />
+                                    <label class="form-check-label" for="gFemale">Female</label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="DOB" class="form-label">Date Of Birth:</label>
+                                <input id="DOB" type="date" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="Email" class="form-label">Email:</label>
+                                <input id="Email" type="email" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="Phone" class="form-label">Phone:</label>
+                                <input id="Phone" type="tel" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="Country" class="form-label">Country:</label>
+                                <select class="form-select" id="Country"></select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="State" class="form-label">State:</label>
+                                <select class="form-select" id="State"><option value="">Select State</option></select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="City" class="form-label">City:</label>
+                                <select class="form-select" id="City"><option value="">Select City</option></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Hobbies:</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="Read" />
+                                    <label class="form-check-label" for="Read">Reading</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="Play" />
+                                    <label class="form-check-label" for="Play">Playing</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="Cook" />
+                                    <label class="form-check-label" for="Cook">Cooking</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label" for="imag">Image:</label>
+                                <input id="imag" type="file" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-outline-success text-white px-4">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var Country_arr = ["Select Country", "AUSTRALIA", "INDIA", "NEW ZEALAND", "USA", "UAE"];
+            $.each(Country_arr, function (i, item) {
+                $('#Country').append($('<option>', { value: item, text: item }));
+            });
+
+            var stateCityMap = {
+                "AUSTRALIA": "QUEENSLAND|MELBOURNE",
+                "INDIA": "ANDHRAPRADESH|KARNATAKA|TAMILNADU|DELHI|GOA|W-BENGAL|GUJARAT|MADHYAPRADESH|MAHARASHTRA|RAJASTHAN",
+                "NEW ZEALAND": "AUCKLAND",
+                "USA": "NEWJERSEY|ILLINOIS",
+                "UAE": "DUBAI"
+            };
+
+            $('#Country').change(function () {
+                var selectedCountry = $(this).val();
+                var raw = stateCityMap[selectedCountry];
+                $('#State').empty().append($('<option>', { value: '', text: 'Select State' }));
+                $('#City').empty().append($('<option>', { value: '', text: 'Select City' }));
+                if (!raw) return;
+                $.each(raw.split("|"), function (index, state) {
+                    $('#State').append($('<option>', { value: state, text: state }));
+                });
+            });
+
+            $('#State').change(function () {
+                var selectedState = $(this).val();
+                var raw = stateCityMap[$('#Country').val()];
+                $('#City').empty().append($('<option>', { value: '', text: 'Select City' }));
+                if (!raw || !selectedState) return;
+                var cities = raw.split("|").filter(function (item) { return item.startsWith(selectedState); });
+                $.each(cities, function (index, city) {
+                    $('#City').append($('<option>', { value: city, text: city }));
+                });
+            });
+
+            $('#regForm').on('submit', function (e) {
+                e.preventDefault();
+                var fn = $('#F_N').val();
+                $('#regAlert').text('Registration submitted for ' + fn + '! (Static GitHub Pages demo mode)').removeClass('d-none');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
