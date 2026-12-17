@@ -1,66 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SCOPE India — Courses</title>
-    <link rel="icon" href="./wwwroot/favicon.ico" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Search For Courses</title>
     <link rel="stylesheet" href="./wwwroot/css/site.css" />
-    <link rel="stylesheet" href="./wwwroot/css/ProCss.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link href="./wwwroot/css/ProCss.css" rel="stylesheet">
     <style>
-        .nav-bar-scope { background: rgba(0, 0, 0, 0.25); border-bottom: 1px solid rgba(255,255,255,0.15); }
-        .nav-bar-scope a { color: #fff !important; font-weight: 600; }
-        .nav-bar-scope a:hover, .nav-bar-scope a.active-link { color: #a7f3d0 !important; }
-        th, td { color: white !important; vertical-align: middle; }
+        th > a { color: white; text-decoration: none; }
+        th, td { color: white !important; }
     </style>
 </head>
 <body>
-    <nav class="container-fluid nav-bar-scope">
-        <div class="row p-3 align-items-center text-center">
-            <div class="col"><a href="./index.html">Home</a></div>
-            <div class="col"><a href="./about.html">About Us</a></div>
-            <div class="col"><a href="./contact.html">Contact</a></div>
-            <div class="col fw-bold fs-5 text-warning">SCOPE</div>
-            <div class="col"><a href="./registration.html">Registration</a></div>
-            <div class="col"><a href="./login.html">Login</a></div>
-            <div class="col"><a href="./courses.html" class="active-link">Courses</a></div>
-        </div>
-    </nav>
+    <div class="container-fluid">
+        <table class="table justify-content-center">
+            <thead class="text-success">
+                <tr class="text-success">
+                    <th><a href="./courses.html" class="active">Search For Courses</a></th>
+                    <th><a href="./registration.html">Profile Edit</a></th>
+                    <th><a href="./login.html">Change Password</a></th>
+                    <th><a href="./index.html">Log Out</a></th>
+                </tr>
+            </thead>
+        </table>
 
-    <div class="container mt-5">
-        <h2 class="text-center mb-4">Search For Courses</h2>
-        <div id="courseAlert" class="alert alert-success d-none" role="alert"></div>
-        <div class="table-responsive">
-            <table class="table table-striped table-bordered">
-                <thead class="bg-success bg-opacity-25">
-                    <tr>
-                        <th>Course Name</th>
-                        <th>Duration</th>
-                        <th>Fees</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>.NET</td><td>4 Months</td><td>35,000</td><td><button class="btn btn-sm btn-outline-light" onclick="selectCourse('.NET')">Select</button></td></tr>
-                    <tr><td>Python</td><td>4 Months</td><td>35,000</td><td><button class="btn btn-sm btn-outline-light" onclick="selectCourse('Python')">Select</button></td></tr>
-                    <tr><td>Java</td><td>4 Months</td><td>35,000</td><td><button class="btn btn-sm btn-outline-light" onclick="selectCourse('Java')">Select</button></td></tr>
-                    <tr><td>PHP</td><td>4 Months</td><td>35,000</td><td><button class="btn btn-sm btn-outline-light" onclick="selectCourse('PHP')">Select</button></td></tr>
-                    <tr><td>Testing</td><td>4 Months</td><td>35,000</td><td><button class="btn btn-sm btn-outline-light" onclick="selectCourse('Testing')">Select</button></td></tr>
-                    <tr><td>Flutter</td><td>4 Months</td><td>35,000</td><td><button class="btn btn-sm btn-outline-light" onclick="selectCourse('Flutter')">Select</button></td></tr>
-                    <tr><td>React Native</td><td>4 Months</td><td>35,000</td><td><button class="btn btn-sm btn-outline-light" onclick="selectCourse('React Native')">Select</button></td></tr>
-                </tbody>
-            </table>
+        <div class="container mt-5">
+            <form onsubmit="event.preventDefault();">
+                <table class="table table-striped table-bordered">
+                    <thead class="bg-success bg-opacity-10">
+                        <tr>
+                            <th>Courses Name</th>
+                            <th>Duration</th>
+                            <th>Fees</th>
+                            <th>Your Options</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>.Net</td><td>4 Months</td><td>35,000</td><td><input type="submit" value="Dotnet" onclick="alert('Selected: Dotnet')" /></td></tr>
+                        <tr><td>Python</td><td>4 Months</td><td>35,000</td><td><input type="submit" value="Python" onclick="alert('Selected: Python')" /></td></tr>
+                        <tr><td>Java</td><td>4 Months</td><td>35,000</td><td><input type="submit" value="Java" onclick="alert('Selected: Java')" /></td></tr>
+                        <tr><td>Php</td><td>4 Months</td><td>35,000</td><td><input type="submit" value="Php" onclick="alert('Selected: Php')" /></td></tr>
+                        <tr><td>Testing</td><td>4 Months</td><td>35,000</td><td><input type="submit" value="Testing" onclick="alert('Selected: Testing')" /></td></tr>
+                        <tr><td>Flutter</td><td>4 Months</td><td>35,000</td><td><input type="submit" value="Flutter" onclick="alert('Selected: Flutter')" /></td></tr>
+                        <tr><td>React Native</td><td>4 Months</td><td>35,000</td><td><input type="submit" value="React Native" onclick="alert('Selected: React Native')" /></td></tr>
+                    </tbody>
+                </table>
+            </form>
         </div>
     </div>
-
-    <script>
-        function selectCourse(name) {
-            var box = document.getElementById('courseAlert');
-            box.textContent = 'You selected ' + name + '! (Static GitHub Pages demo mode)';
-            box.classList.remove('d-none');
-        }
-    </script>
 </body>
 </html>
